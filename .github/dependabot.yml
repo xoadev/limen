@@ -14,6 +14,11 @@ updates:
       default-days: 7
     commit-message:
       prefix: ci
+    # Every uses: line of xoa-base moves in one pull request: the Makefile refuses workflows that call it at two
+    # commits, so a pull request per workflow could never pass.
+    groups:
+      xoa-base:
+        patterns: ["xoadev/xoa-base*"]
 
   - package-ecosystem: cargo
     directory: /
