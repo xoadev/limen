@@ -37,7 +37,7 @@ the same to users.
 | `crates/limen-core/` | Pure rules: protocol, request schemas, argument validation, configuration, TOML reading, script headers, path policy, redaction, a followed run's output cut into lines (`follow`), answers as text (`text`), the join's formats, MQTT's packets, topics and discovery. No processes, files or network |
 | `crates/limen/` | The `limen` binary: `os/` (processes, files, the system, `join`'s HTTP client), `node/` (gate, requests, files, scripts, lint, install, join), `hub/` (SSH client, MCP server, HTTP server, MQTT bridge, transports, the hub's directory) |
 | `install.sh` | The installer a user pipes into `sh` on a new machine. POSIX `sh` (OpenWrt has no bash); `make e2e` runs it under dash and ash |
-| `tools/` | Scripts the `Makefile` calls: `cargo.sh` builds, `lint.sh`, `e2e.sh`, `docker.sh`, `pack.sh`, `local-install.sh`, `hooks-install.sh` (installs `pre-push.sh`), `workflow.sh` runs a draft or release workflow on `main`; `format-edited.sh` is Claude Code's hook |
+| `tools/` | Scripts the `Makefile` calls: `cargo.sh` builds, `e2e.sh`, `docker.sh`, `pack.sh`, `release.sh`, `local-install.sh`, `hooks-install.sh` (installs `pre-push.sh`), `workflow.sh` runs a draft or release workflow on `main`; `format-edited.sh` is Claude Code's hook |
 | `etc/` | `Dockerfile` of the hub image; `e2e/` the Debian node image of `make e2e` (OpenWrt's is the official one) |
 | `.github/workflows/` | CI; what it checks or builds always goes through `Makefile` targets |
 
@@ -152,8 +152,8 @@ xoa-base.
 
 `make help` lists the targets, what each does and the variables it takes (`VARIANT`, `ARCH`,
 `SUITE`, `PACK`, `PUBLISH`, …); the header of each script in `tools/` says the rest. `make check` is
-what CI runs: xoa-base's linters (`lint/*.mk`, at the commit the workflows call), then
-`tools/lint.sh`'s rustfmt and clippy, the build and the tests. `make format` applies every layout.
+what CI runs: xoa-base's linters (`lint/*.mk`, at the commit the workflows call), Rust's rustfmt and
+clippy among them (`lint/rust.mk`), then the build and the tests. `make format` applies every layout.
 
 `make -k check` runs every check even when one fails.
 
