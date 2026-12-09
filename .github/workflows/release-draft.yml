@@ -14,7 +14,7 @@ jobs:
   draft:
     permissions:
       contents: write # rewrite the draft release
-    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@c928f84269d304b60012c22ad8c532dd7870f93c # v0.4.0
+    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
     with:
       # What ends up in the binary or the image: the code, the toolchain and dependencies, the image.
       paths: crates,Cargo.toml,Cargo.lock,rust-toolchain.toml,.cargo,etc/Dockerfile

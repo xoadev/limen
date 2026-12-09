@@ -46,7 +46,7 @@ jobs:
       packages: write # unused: a pack has no image, but a called workflow cannot ask for more than this job grants
       id-token: write # attest, keyless (Sigstore)
       attestations: write # store the attestations
-    uses: xoadev/xoa-base/.github/workflows/release.yml@c928f84269d304b60012c22ad8c532dd7870f93c # v0.4.0
+    uses: xoadev/xoa-base/.github/workflows/release.yml@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
     with:
       tag-prefix: pack-${{ inputs.pack }}-v
       build: pack PACK=${{ inputs.pack }}
