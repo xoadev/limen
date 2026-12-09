@@ -153,7 +153,8 @@ xoa-base.
 `make help` lists the targets, what each does and the variables it takes (`VARIANT`, `ARCH`,
 `SUITE`, `PACK`, `PUBLISH`, …); the header of each script in `tools/` says the rest. `make check` is
 what CI runs: xoa-base's linters (`lint/*.mk`, at the commit the workflows call), Rust's rustfmt and
-clippy among them (`lint/rust.mk`), then the build and the tests. `make format` applies every layout.
+clippy among them (`lint/rust.mk`), then the build and the tests. `make format` applies every
+layout.
 
 `make -k check` runs every check even when one fails.
 
