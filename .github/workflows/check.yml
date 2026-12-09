@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   title:
-    uses: xoadev/xoa-base/.github/workflows/title.yml@f1738fcda7170fa1ef5eb522eb669c53cf2a7967 # v0.3.5
+    uses: xoadev/xoa-base/.github/workflows/title.yml@c928f84269d304b60012c22ad8c532dd7870f93c # v0.4.0
 
   check:
     # Editing the description re-runs the workflow for the title only.
@@ -52,7 +52,7 @@ jobs:
         with:
           go-version: 1.27.2
           cache: false
-      - uses: xoadev/xoa-base/.github/actions/linters@f1738fcda7170fa1ef5eb522eb669c53cf2a7967 # v0.3.5
+      - uses: xoadev/xoa-base/.github/actions/linters@c928f84269d304b60012c22ad8c532dd7870f93c # v0.4.0
 
       # `-k`: every check runs even when one fails, so a red build says everything that is wrong at once.
       - name: make -k check

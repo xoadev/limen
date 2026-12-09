@@ -25,7 +25,7 @@ jobs:
       packages: write # the image, to ghcr.io
       id-token: write # attest, keyless (Sigstore)
       attestations: write # store the attestations
-    uses: xoadev/xoa-base/.github/workflows/release.yml@f1738fcda7170fa1ef5eb522eb669c53cf2a7967 # v0.3.5
+    uses: xoadev/xoa-base/.github/workflows/release.yml@c928f84269d304b60012c22ad8c532dd7870f93c # v0.4.0
     with:
       build: release-files
       image: true
