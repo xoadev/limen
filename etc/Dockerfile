@@ -4,7 +4,7 @@
 #
 # OpenSSH's client comes from Alpine, which keeps it patched, with just the libraries it links (musl, libcrypto,
 # zlib); the image it runs in is distroless. Both base images are pinned by digest, and Dependabot moves them.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS ssh
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS ssh
 
 # /out is the image's own files: ssh and ssh-keygen with what `ldd` says they load, and /data. The user is
 # distroless's `nonroot` (65532), already in its /etc/passwd, where ssh looks for it.
