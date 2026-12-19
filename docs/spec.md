@@ -21,8 +21,9 @@ limen/
   docs/spec.md          # this spec: the design and the reference, the single source of truth
   docs/scripts.md       # writing scripts and packs: the header, how they run, an example setup
   docs/openwrt.md       # OpenWrt as a node, and one binary for every Linux
+  docs/development.md   # how limen is built and changed: layout, rules, CI, pitfalls
   packs/                # packs, each released on its own: system, systemd, debian, docker, openwrt, limen
-  AGENTS.md             # the working contract (CLAUDE.md points there); CONTRIBUTING.md is its short version
+  AGENTS.md             # what a coding agent needs first (CLAUDE.md points there)
   SECURITY.md           # reporting vulnerabilities, and what counts as one
   install.sh            # the installer piped into `sh` on a new machine or a laptop hub
   Cargo.toml            # the Rust workspace; rust-toolchain.toml pins the compiler and its targets

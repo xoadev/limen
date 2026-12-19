@@ -15,7 +15,7 @@ SHELL_FILES := $(wildcard tools/*.sh) install.sh $(shell find packs -type f -per
 # Neither starts a document: CLAUDE.md is one import line, the template fills a pull request's body.
 MD_OPTIONS := --config 'per-file-ignores = { "CLAUDE.md" = ["MD041"], ".github/pull_request_template.md" = ["MD041"] }'
 include .xoa-base/$(XOA_BASE)/base.mk
-include $(foreach linter,markdown yaml shell actions typos editorconfig rust,.xoa-base/$(XOA_BASE)/lint/$(linter).mk)
+include $(foreach linter,markdown yaml shell actions acaixa typos editorconfig rust,.xoa-base/$(XOA_BASE)/lint/$(linter).mk)
 .xoa-base/$(XOA_BASE)/%: .xoa-base/$(XOA_BASE)/.fetched ;
 .xoa-base/$(XOA_BASE)/.fetched:
 	@rm -rf .xoa-base && git init -q $(@D)
@@ -27,7 +27,7 @@ include $(foreach linter,markdown yaml shell actions typos editorconfig rust,.xo
 check: lint build test ## Everything CI runs (`make -k check` to see every failure at once)
 	@echo "check: OK"
 
-lint: md-lint yaml-lint shell-lint actions-lint typos-lint editorconfig-lint rust-lint ## xoa-base's linters, Rust's included
+lint: md-lint yaml-lint shell-lint actions-lint acaixa-lint typos-lint editorconfig-lint rust-lint ## xoa-base's linters, Rust's included
 
 format: md-format yaml-format shell-format rust-format ## Format the Markdown, the YAML, the scripts and the Rust
 

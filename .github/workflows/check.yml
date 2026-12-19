@@ -21,12 +21,14 @@ concurrency:
 
 jobs:
   title:
-    uses: xoadev/xoa-base/.github/workflows/title.yml@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
+    uses: xoadev/xoa-base/.github/workflows/title.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
+    with:
+      runner: ${{ github.event.pull_request.head.repo.fork && '"ubuntu-latest"' || '"xoa-1g-1cpu"' }}
 
   check:
     # Editing the description re-runs the workflow for the title only.
     if: github.event.action != 'edited'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-6g-2cpu-disk' }}
     timeout-minutes: 30
     steps:
       # Every action pinned by commit SHA, with its version in a comment: a tag can move, a SHA cannot.
@@ -35,7 +37,9 @@ jobs:
         with:
           persist-credentials: false
 
+      # acaixa's runners take the toolchain and the crates from their store (`[locks]`); GitHub's, a fork's, cache them.
       - name: Toolchain, dependencies and build cache
+        if: ${{ github.event.pull_request.head.repo.fork }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -47,16 +51,15 @@ jobs:
           key: rust-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: rust-${{ runner.os }}-
 
-      # The linters of xoa-base's lint/*.mk: GitHub's runner brings shellcheck only, and xoa-base's action the rest.
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: 1.27.2
-          cache: false
-      - uses: xoadev/xoa-base/.github/actions/linters@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
-
       # `-k`: every check runs even when one fails, so a red build says everything that is wrong at once.
       - name: make -k check
+        if: ${{ !github.event.pull_request.head.repo.fork }}
         run: make -k check
+
+      # The linters come with acaixa's runners alone.
+      - name: The build and the tests, with no lint
+        if: ${{ github.event.pull_request.head.repo.fork }}
+        run: make -k build test
 
       # `make check` builds and tests this runner's architecture only. Both static binaries are linked here too, so a
       # change that breaks one is found on its pull request and not when a release is being published.
@@ -71,7 +74,7 @@ jobs:
   alert:
     needs: check
     if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: xoa-1g-1cpu
     permissions:
       issues: write
     steps:
@@ -82,7 +85,7 @@ jobs:
             const { owner, repo } = context.repo;
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const body = `\`make check\` failed on \`main\` at ${context.sha.slice(0, 7)}.\n\n` +
-              `Run: ${runUrl}\n\nFixed like everything else: a branch, a PR and a green \`check\` (AGENTS.md).`;
+              `Run: ${runUrl}\n\nFixed like everything else: a branch, a PR and a green \`check\`.`;
             const { data: open } = await github.rest.issues.listForRepo({
               ...context.repo, state: 'open', labels: 'main-red',
             });

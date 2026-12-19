@@ -10,10 +10,9 @@ what proves it.
   than a fix, open one first: the design lives in [`docs/spec.md`](docs/spec.md), and a change of
   behaviour starts there.
 - **Security problems never go in a public issue**: see [`SECURITY.md`](SECURITY.md).
-- [`AGENTS.md`](AGENTS.md) is the full working contract, for people and coding agents alike. Its
-  shared head holds the rules every change follows —English everywhere, names, comments, checks,
-  dependencies, pull requests—; below it are limen's layout, rules, known pitfalls and prohibitions.
-  This file is the short version and repeats none of it.
+- [`docs/development.md`](docs/development.md) is the full working contract, for people and coding
+  agents alike: limen's layout, rules, known pitfalls and prohibitions. This file is the short
+  version and repeats none of it.
 
 ## Set up
 
@@ -49,8 +48,8 @@ that ship.
 ## Pull requests
 
 - Titles follow [Conventional Commits](https://www.conventionalcommits.org) with limen's types and
-  scopes ([`AGENTS.md`](AGENTS.md#mandatory-loop)): `fix(gate): …`, `feat(hub): …`. The title is
-  also what the release notes are made of.
+  scopes ([`docs/development.md`](docs/development.md#mandatory-loop)): `fix(gate): …`,
+  `feat(hub): …`. The title is also what the release notes are made of.
 - Say why the change exists and paste the end of `make check` (and `make e2e` when it applies).
 
 By contributing you agree that your contribution is licensed under the
