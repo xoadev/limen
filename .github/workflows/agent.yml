@@ -21,4 +21,5 @@ jobs:
       pull-requests: read
     uses: xoadev/xoa-base/.github/workflows/agent.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
     with:
-      runs-on: xoa-6g-2cpu-disk-agent
+      # make check peaks at 2.6 GB (check.yml's memory peak), and Claude Code runs beside it.
+      runs-on: xoa-4g-2cpu-disk-agent

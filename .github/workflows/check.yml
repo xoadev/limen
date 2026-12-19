@@ -58,7 +58,6 @@ jobs:
         run: |
           dir="$RUNNER_TEMP/runtime"
           mkdir -m 700 "$dir"
-          namei -l "$dir"
           echo "XDG_RUNTIME_DIR=$dir" >> "$GITHUB_ENV"
 
       # `-k`: every check runs even when one fails, so a red build says everything that is wrong at once.

@@ -1,2 +1,2 @@
 self-hosted-runner:
-  labels: [xoa-1g-1cpu, xoa-1g-1cpu-prod, xoa-3g-2cpu-disk, xoa-6g-2cpu-disk-agent]
+  labels: [xoa-1g-1cpu, xoa-1g-1cpu-prod, xoa-3g-2cpu-disk, xoa-4g-2cpu-disk-agent]
