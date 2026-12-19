@@ -1,0 +1,125 @@
+# The fields: `acaixa usage`. The dispatcher reads this file from main.
+
+# xoa-base's linters, as make lint runs them, with the Python whose cache gives yamllint; rustup, which installs the
+# toolchain rust-toolchain.toml pins from the store; gh and jq for the release's workflows. The end-to-end scenes
+# (e2e.yml, and the release's build, which runs them) stay on GitHub's runners: they reach the containers' published
+# ports on 127.0.0.1, which a job's engine apart does not serve, and the node's image installs from Debian's mirrors
+# over plain HTTP, which acaixa's gateway refuses.
+tools = [
+  "rustup",
+  "actionlint",
+  "editorconfig-checker",
+  "rumdl",
+  "shellcheck",
+  "shfmt",
+  "typos",
+  "yamlfmt",
+  "zizmor",
+  "python",
+  "gh",
+  "jq",
+]
+caches = ["xoa-base-lint"]
+
+# The toolchain, its musl targets and the crates, from the machine's store.
+[locks]
+rustup = ["rust-toolchain.toml"]
+cargo = ["Cargo.lock"]
+
+# A release's draft and publishing it, on main's runs alone: gh and jq, nothing kept, and no locks, as it compiles
+# nothing.
+[profiles.prod]
+branches = ["main"]
+tools = ["gh", "jq"]
+caches = []
+locks = {}
+keep = []
+# The release's files uploaded to its draft, and Sigstore's public instance, which signs a public repository's
+# attestations of them.
+network = { allow = ["uploads.github.com", "fulcio.sigstore.dev", "rekor.sigstore.dev", "tuf-repo-cdn.sigstore.dev"] }
+
+# The agent on the obradoiro (.github/workflows/agent.yml): make check, which compiles the crates, and Claude Code,
+# never Docker. It keeps nothing. github.com and api.github.com come from the gateway, with the credentials; the
+# toolchain's and the crates' hosts come with `[locks]`.
+[profiles.agent]
+tools = [
+  "rustup",
+  "actionlint",
+  "editorconfig-checker",
+  "rumdl",
+  "shellcheck",
+  "shfmt",
+  "typos",
+  "yamlfmt",
+  "zizmor",
+  "python",
+  "gh",
+  "jq",
+  "claude-code",
+]
+caches = ["xoa-base-lint"]
+keep = []
+credentials = ["claude", "github", "obradoiro"]
+network = { only = [
+  "codeload.github.com",
+  "*.actions.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "objects-origin.githubusercontent.com",
+  "github-releases.githubusercontent.com",
+  "release-assets.githubusercontent.com",
+  "*.blob.core.windows.net",
+] }
+
+# Signed by the developer (`make references REPO=xoadev/limen REF=<branch>` in xoa-obradoiro): changing a field
+# breaks its signature.
+
+# The developer's `claude setup-token`: inference only.
+[credentials.claude]
+secret = "claude-agent"
+kind = "header"
+hosts = ["api.anthropic.com"]
+header = "Authorization"
+prefix = "Bearer "
+placeholder = "placeholder"
+branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.YHiGm-DJckRySYNy0roTW-j6skh_c8bVx4xapOk1wWoeg259_1_pFabLzr2AdEfN9PuhStG8ZRcWAWGv01KLCw"
+
+# The agent's GitHub in this repository, as the App xoa-obradoiro: code, workflows, PRs and issues, and Actions and
+# its checks and statuses to read.
+[credentials.github]
+secret = "agents-app"
+kind = "github-app"
+hosts = ["api.github.com", "github.com"]
+app = 6214110
+organization = "xoadev"
+repositories = ["limen"]
+permissions = { actions = "read", checks = "read", contents = "write", issues = "write", pull_requests = "write", statuses = "read", workflows = "write" }
+placeholder = "ghs_agent_placeholder"
+branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.QOn386aKfihQCQ6iuNmJiak3g7wZxtA5_JxodJK2a7BuFUrNXbQ2d6voy7CJ19k8h28nU7iyAm1e8v81zXqUDA"
+
+# xoa-obradoiro, read-only: the role and the rules the agent works by.
+[credentials.obradoiro]
+secret = "agents-app"
+kind = "github-app"
+hosts = ["api.github.com", "github.com"]
+app = 6214110
+organization = "xoadev"
+repositories = ["xoa-obradoiro"]
+permissions = { contents = "read" }
+placeholder = "ghs_obradoiro_read_placeholder"
+branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.316LVNoMaqilbzfgChQQsVoX6_3vHZkr6WI7OBBwon6iEh_JZsqO9UB8NivdGyDreAvK82Euueipee53AYuBDw"
+
+[network]
+allow = [
+  "github.com",
+  "api.github.com",
+  "codeload.github.com",
+  "*.actions.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "objects-origin.githubusercontent.com",
+  "github-releases.githubusercontent.com",
+  "release-assets.githubusercontent.com",
+  "*.blob.core.windows.net",
+]
