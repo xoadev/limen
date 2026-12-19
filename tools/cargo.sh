@@ -54,7 +54,15 @@ host_arch() {
 
 case "${1:-}" in
   build) cargo build --workspace --all-targets --locked ;;
-  test) cargo test --workspace --locked ;;
+  test)
+    # The tests run scripts only from a directory nobody else writes to, up to `/`, and a runner's HOME can be in /tmp:
+    # they get a private one of their own, in target/.
+    mkdir -p target
+    XDG_RUNTIME_DIR=$(mktemp -d "$ROOT/target/runtime.XXXXXX")
+    export XDG_RUNTIME_DIR
+    trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
+    cargo test --workspace --locked
+    ;;
   cli)
     for arch in ${ARCH:-$(host_arch)}; do
       flags=(-p limen --locked --target "$arch-unknown-linux-musl")
