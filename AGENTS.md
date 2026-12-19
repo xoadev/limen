@@ -13,5 +13,5 @@ every change. [`docs/spec.md`](docs/spec.md) is the source of truth for the prod
 
 ## Checks
 
-`make check`. A change to the gate, `install`, `join`, SSH or sudo also needs `make e2e`, which needs
-Docker: the agent's runner has none, so `e2e.yml` runs it on the pull request.
+`make check`. A change to the gate, `install`, `join`, SSH or sudo also needs `make e2e`, which
+needs Docker: the agent's runner has none, so `e2e.yml` runs it on the pull request.
