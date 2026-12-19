@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-push: refuses to push to main. Everything goes in through a pull request (AGENTS.md).
+# pre-push: refuses to push to main. Everything goes in through a pull request (docs/development.md).
 set -euo pipefail
 while read -r _ _ remote_ref _; do
   if [[ "$remote_ref" == "refs/heads/main" ]]; then

@@ -420,7 +420,7 @@ EOF
   expect "one without it may change the machine" 'mark {\"readOnlyHint\":false,\"destructiveHint\":true}' annotations debian mark
   # Someone else's host key: a real one, so ssh refuses it for not matching and for nothing else.
   sed -i "s|^host_key = .*|host_key = \"$(cut -d' ' -f1,2 "$work/stranger.pub")\"|" "$work/debian/limen.toml"
-  # A fresh control socket: a multiplexed connection would skip the host key check (AGENTS.md).
+  # A fresh control socket: a multiplexed connection would skip the host key check (docs/development.md).
   XDG_RUNTIME_DIR="$work/rt-debian-2" && mkdir -m 0700 "$XDG_RUNTIME_DIR"
   expect "a host key that does not match is refused" "host_key_mismatch" limen call debian hello
 

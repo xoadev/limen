@@ -9,7 +9,7 @@ license = "Apache-2.0"
 repository = "https://github.com/xoadev/limen"
 rust-version = "1.85"
 
-# What makes code readable is checked by clippy, not left to review (AGENTS.md, "Rust code"). Warnings fail `make lint`.
+# What makes code readable is checked by clippy, not left to review (docs/development.md, "Rust code"). Warnings fail `make lint`.
 [workspace.lints.rust]
 unsafe_code = "forbid"
 

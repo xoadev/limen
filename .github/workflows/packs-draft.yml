@@ -17,7 +17,7 @@ permissions:
 jobs:
   # The packs there are, every folder under packs/, from main only: a draft points at the commit this run is on.
   list:
-    runs-on: ubuntu-latest
+    runs-on: xoa-1g-1cpu
     timeout-minutes: 5
     outputs:
       packs: ${{ steps.list.outputs.packs }}
@@ -46,8 +46,9 @@ jobs:
         pack: ${{ fromJSON(needs.list.outputs.packs) }}
     permissions:
       contents: write # rewrite the drafts
-    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
+    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
     with:
+      runner: '"xoa-1g-1cpu-prod"'
       paths: packs/${{ matrix.pack }}
       tag-prefix: pack-${{ matrix.pack }}-v
       title: limen pack ${{ matrix.pack }}
