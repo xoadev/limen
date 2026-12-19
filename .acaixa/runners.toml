@@ -34,8 +34,9 @@ tools = ["gh", "jq"]
 caches = []
 locks = {}
 keep = []
-# Sigstore's public instance, which signs a public repository's attestations of the published files.
-network = { allow = ["fulcio.sigstore.dev", "rekor.sigstore.dev", "tuf-repo-cdn.sigstore.dev"] }
+# The release's files uploaded to its draft, and Sigstore's public instance, which signs a public repository's
+# attestations of them.
+network = { allow = ["uploads.github.com", "fulcio.sigstore.dev", "rekor.sigstore.dev", "tuf-repo-cdn.sigstore.dev"] }
 
 # The agent on the obradoiro (.github/workflows/agent.yml): make check, which compiles the crates, and Claude Code,
 # never Docker. It keeps nothing. github.com and api.github.com come from the gateway, with the credentials; the
@@ -111,7 +112,6 @@ branches = ["main"]
 allow = [
   "github.com",
   "api.github.com",
-  "uploads.github.com",
   "codeload.github.com",
   "*.actions.githubusercontent.com",
   "objects.githubusercontent.com",
