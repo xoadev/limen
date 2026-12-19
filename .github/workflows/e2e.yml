@@ -32,6 +32,9 @@ concurrency:
 
 jobs:
   e2e:
+    # GitHub's runner: the scenes reach the containers' ports published on 127.0.0.1, which the engine of an acaixa
+    # job, apart from it, does not serve, and the node image's apt-get goes to Debian's mirrors over plain HTTP, which
+    # acaixa's gateway refuses.
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

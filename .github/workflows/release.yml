@@ -25,8 +25,11 @@ jobs:
       packages: write # the image, to ghcr.io
       id-token: write # attest, keyless (Sigstore)
       attestations: write # store the attestations
-    uses: xoadev/xoa-base/.github/workflows/release.yml@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
+    uses: xoadev/xoa-base/.github/workflows/release.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
     with:
+      runner: '"xoa-1g-1cpu-prod"'
+      # GitHub's runner: the build runs every end-to-end scene, which stay there (e2e.yml says why).
+      build-runner: '"ubuntu-latest"'
       build: release-files
       image: true
       publish: ${{ inputs.publish }}

@@ -450,7 +450,7 @@ What is readable or printed reaches the model provider, by design. The full thre
 | [Our machines, through pull requests](https://xoa.dev/notes/machines-through-pull-requests/) | How we run our own machines: the agent proposes scripts and permissions as pull requests |
 | [Immutable releases with convco-version](https://xoa.dev/notes/immutable-releases-with-convco-version/) | How limen is released, and why its releases can't change |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to build, test and send a change |
-| [`AGENTS.md`](AGENTS.md) | The full working contract, for people and coding agents |
+| [`docs/development.md`](docs/development.md) | How limen is built and changed: layout, rules, CI and releases, pitfalls |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability, and what counts as one |
 
 Releases and their notes are on [GitHub](https://github.com/xoadev/limen/releases).

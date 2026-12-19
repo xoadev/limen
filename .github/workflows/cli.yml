@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cli:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cli')
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-3g-2cpu-disk' }}
     timeout-minutes: 40
     permissions:
       contents: read
@@ -34,7 +34,9 @@ jobs:
         with:
           persist-credentials: false
 
+      # acaixa's runners take the toolchain and the crates from their store (`[locks]`); GitHub's, a fork's, cache them.
       - name: Toolchain, dependencies and build cache
+        if: ${{ github.event.pull_request.head.repo.fork }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
