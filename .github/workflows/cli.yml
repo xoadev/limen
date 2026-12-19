@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cli:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cli')
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-6g-2cpu-disk' }}
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-3g-2cpu-disk' }}
     timeout-minutes: 40
     permissions:
       contents: read

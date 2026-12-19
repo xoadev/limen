@@ -28,7 +28,8 @@ jobs:
   check:
     # Editing the description re-runs the workflow for the title only.
     if: github.event.action != 'edited'
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-6g-2cpu-disk' }}
+    # On disk: target/ in memory would count against the job's limit.
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-3g-2cpu-disk' }}
     timeout-minutes: 30
     steps:
       # Every action pinned by commit SHA, with its version in a comment: a tag can move, a SHA cannot.
@@ -69,6 +70,13 @@ jobs:
           file "$(tools/cargo.sh artifact x86_64)" | tee /dev/stderr | grep -Eq "x86-64.*static(-pie)?(ally)? linked"
           file "$(tools/cargo.sh artifact aarch64)" | tee /dev/stderr |
             grep -Eq "ARM aarch64.*static(-pie)?(ally)? linked"
+
+      # The job's own peak, from its cgroup, to size its label (the acaixa-runners skill).
+      - name: Memory peak
+        if: always()
+        run: |
+          peak=$(cat /sys/fs/cgroup/memory.peak 2> /dev/null || echo 0)
+          echo "::notice title=Memory peak::$((peak / 1048576)) MiB"
 
   # A red `main` must be impossible to miss: one open issue, reused, that says which commit broke it.
   alert:

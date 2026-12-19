@@ -5,7 +5,7 @@ each offers, where every limit is enforced on the machine itself.
 
 **In testing**: its releases are public, but only its author runs it. Until 1.0 a release may break
 the request schemas, the hub's tools, `limen.toml`, script headers or the packs' scripts: a breaking
-change is a `!` commit and its release notes say what to do.
+change is a `!` commit, it raises the minor version, and its release notes say what to do.
 
 [`docs/development.md`](docs/development.md) is how limen is built and changed: read it before
 touching code. Its rules, its pitfalls ("What has already failed") and its prohibitions hold for
