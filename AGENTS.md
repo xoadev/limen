@@ -1,6 +1,6 @@
 # limen
 
-An MCP server that lets an agent into Linux machines through the files each allows and the scripts
+An MCP server that lets an agent into Linux machines, through the files each allows and the scripts
 each offers, where every limit is enforced on the machine itself.
 
 **In testing**: its releases are public, but only its author runs it. Until 1.0 a release may break
