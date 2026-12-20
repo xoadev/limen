@@ -186,8 +186,9 @@ Mistakes made here, with what avoids them. `make check` does not see them.
 - **Script trust depends on who runs it.** A script is trusted when it and every parent directory
   are owned by root (or the user limen runs as) and not writable by group or others. `/tmp` and a
   checkout made with umask 002 fail that on purpose; unit tests that run scripts put them under
-  `$XDG_RUNTIME_DIR` or `$HOME`. On acaixa's runners `HOME` is in `/tmp` and there is no
-  `XDG_RUNTIME_DIR`: `check.yml` makes one, and so does whoever runs `make test` there.
+  `$XDG_RUNTIME_DIR`, which `make test` keeps when its chain is trusted and otherwise replaces with
+  a private `target/runtime` (acaixa's `HOME` is in `/tmp`). If `target/` is not trusted either, it
+  fails before the tests and names the directory.
 - **A forced command only holds a login by key.** OpenWrt's image has root without a password and
   dropbear accepts it: the e2e "passed" a session that never used the key. Its dropbear runs with
   password logins off (`-s`), and `install` warns about an empty root password.

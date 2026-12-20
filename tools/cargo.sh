@@ -52,9 +52,48 @@ host_arch() {
   esac
 }
 
+# Succeeds and prints the first directory from $1 up to `/` that is not owned by root or this user, or that group or
+# others can write (limen's script trust rule); fails when the whole chain is fine.
+chain_problem() {
+  local dir owner mode
+  dir=$(realpath -- "$1" 2>/dev/null) && [[ -d "$dir" ]] || {
+    echo "$1 is not a directory"
+    return 0
+  }
+  while :; do
+    read -r owner mode < <(stat -c '%u %a' -- "$dir")
+    if [[ "$owner" != 0 && "$owner" != "$(id -u)" ]]; then
+      echo "$dir is not owned by root or you"
+      return 0
+    fi
+    if ((8#$mode & 8#022)); then
+      echo "$dir is writable by group or others"
+      return 0
+    fi
+    [[ "$dir" == / ]] && return 1
+    dir=$(dirname -- "$dir")
+  done
+}
+
 case "${1:-}" in
   build) cargo build --workspace --all-targets --locked ;;
-  test) cargo test --workspace --locked ;;
+  test)
+    # The tests run scripts only from a directory nobody else writes to, up to `/` (not /tmp, where acaixa's HOME is,
+    # nor a checkout made with umask 002). Keep the XDG_RUNTIME_DIR the environment gives if its chain qualifies;
+    # otherwise use a private one under target/, fresh each run.
+    if [[ -z "${XDG_RUNTIME_DIR:-}" ]] || chain_problem "$XDG_RUNTIME_DIR" >/dev/null; then
+      runtime="$ROOT/target/runtime"
+      rm -rf "$runtime"
+      mkdir -p "$ROOT/target"
+      mkdir -m 700 "$runtime"
+      if problem=$(chain_problem "$runtime"); then
+        echo "cargo: the tests need a directory nobody else writes to, up to /: $problem" >&2
+        exit 1
+      fi
+      export XDG_RUNTIME_DIR="$runtime"
+    fi
+    cargo test --workspace --locked
+    ;;
   cli)
     for arch in ${ARCH:-$(host_arch)}; do
       flags=(-p limen --locked --target "$arch-unknown-linux-musl")
