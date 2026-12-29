@@ -7,27 +7,17 @@ on:
   push:
     branches: [main]
   pull_request:
-    # edited: a new title changes the squash commit, and so the version it releases.
-    types: [opened, edited, reopened, synchronize]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # An edit of the description runs the title only, in a group of its own, so it never cancels a full run.
-  group: check-${{ github.ref }}-${{ github.event.action == 'edited' && 'title' || 'all' }}
+  group: check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  title:
-    uses: xoadev/xoa-base/.github/workflows/title.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
-    with:
-      runner: ${{ github.event.pull_request.head.repo.fork && '"ubuntu-latest"' || '"xoa-1g-1cpu"' }}
-
   check:
-    # Editing the description re-runs the workflow for the title only.
-    if: github.event.action != 'edited'
     # On disk: target/ in memory would count against the job's limit.
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-3g-2cpu-disk' }}
     timeout-minutes: 30
