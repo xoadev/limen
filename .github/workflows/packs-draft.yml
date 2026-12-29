@@ -46,7 +46,7 @@ jobs:
         pack: ${{ fromJSON(needs.list.outputs.packs) }}
     permissions:
       contents: write # rewrite the drafts
-    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
+    uses: xoadev/xoa-base/.github/workflows/release-draft.yml@b43e6e521c272356cb56272c6a665ec57da6ab40 # v0.5.9
     with:
       runner: '"xoa-1g-1cpu-prod"'
       paths: packs/${{ matrix.pack }}
