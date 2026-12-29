@@ -54,8 +54,8 @@ These are limits of the design, documented in the [threat model](docs/spec.md#13
 - Whoever holds write access to this repository, or controls the maintainers' GitHub accounts:
   `SHA256SUMS` comes from the same release as the binaries, so it catches a broken download, not a
   replaced one, and `install.sh` is served from `main`. Each binary, the image and each pack's
-  tarball carry a build provenance attestation (`gh attestation verify`), which a file replaced
-  outside the release workflow fails.
+  tarball carry a build provenance attestation, which a file replaced outside the release workflow
+  fails; the command that checks it is in each release's notes.
 
 ## Supported versions
 

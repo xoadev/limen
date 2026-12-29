@@ -33,8 +33,13 @@ cat >release/notes.md <<NOTES
   says.
 - \`SHA256SUMS\`: to check what you downloaded. Pin that hash, not only the tag.
 
-\`gh attestation verify $name --repo xoadev/limen\` says it was built by this repository's packs workflow, which calls
-xoa-base's release workflow.
+The tarball carries a build provenance attestation, which says it was built by this repository's packs workflow. Its
+signer is xoa-base's release workflow, which that one calls:
+
+\`\`\`sh
+gh attestation verify $name --repo xoadev/limen \\
+  --signer-workflow xoadev/xoa-base/.github/workflows/release.yml
+\`\`\`
 NOTES
 tar -tvzf "release/$name"
 cat release/SHA256SUMS

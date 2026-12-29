@@ -735,11 +735,14 @@ hub:   [nodes.nas] with the request's source address, then `hello`  →  {"reach
   draft is still at the commit it built: a push while a release is being built can't move the draft
   under it.
 - Every binary and the image carry a build provenance attestation, signed keyless through Sigstore:
-  `gh attestation verify limen-<version>-linux-x86_64 --repo xoadev/limen` (or
+  `gh attestation verify limen-<version>-linux-x86_64 --repo xoadev/limen
+  --signer-workflow xoadev/xoa-base/.github/workflows/release.yml` (or
   `oci://ghcr.io/xoadev/limen:<version>`) says they were built for this repository by its
-  `release.yml` (each pack's tarball, by `packs.yml`), from which commit and tag; the attestation
-  names the workflow that signed it, xoa-base's `release.yml` at the commit limen calls.
-  `install.sh` can't check it —nodes have no `gh`— and checks `SHA256SUMS`.
+  `release.yml` (each pack's tarball, by `packs.yml`), from which commit and tag. The signer is
+  xoa-base's `release.yml`, at the commit limen calls: without `--signer-workflow`, `gh` expects a
+  workflow of this repository and fails. limen 0.2.0 and everything released before it, packs
+  included, were signed by this repository's own workflows and are checked without it.
+  `install.sh` can't check an attestation —nodes have no `gh`— and checks `SHA256SUMS`.
 - `install.sh` downloads only over https, with a client that checks certificates (curl, OpenWrt's
   `uclient-fetch`, GNU wget; never busybox's wget), and runs only once it has been read whole.
 - Nodes: Debian, Ubuntu and OpenWrt with dropbear; `make e2e` runs Debian and OpenWrt. Another Linux
@@ -797,7 +800,7 @@ hub:   [nodes.nas] with the request's source address, then `hello`  →  {"reach
 | A malicious or buggy script | **Not covered.** Scripts belong to root; limen trusts them, and redacts what they print |
 | Secrets in allowed files or in a script's output | Partly: redaction is best-effort |
 | Data leaving the machine | **By design**: whatever is readable or printed reaches the model provider |
-| A compromised release, image or `install.sh` | Partly: a binary or image replaced by hand, or by a leaked token, fails `gh attestation verify`. `install.sh` checks only `SHA256SUMS`, from the same release, and is served from `main`: whoever can write to the repository, or run its release workflow, can still do this |
+| A compromised release, image or `install.sh` | Partly: a binary or image replaced by hand, or by a leaked token, fails its attestation's check. `install.sh` checks only `SHA256SUMS`, from the same release, and is served from `main`: whoever can write to the repository, or run its release workflow, can still do this |
 
 ## 14. Decisions
 
