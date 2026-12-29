@@ -1,0 +1,20 @@
+# The pull request's title: it becomes the squash commit, and so the version it releases. Apart from check.yml because
+# only this one runs when a pull request is edited: there, check would appear as skipped, which GitHub takes as passed.
+name: title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: title-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    uses: xoadev/xoa-base/.github/workflows/title.yml@ac46cccd0ef32fb79d6b601f10b6f1d772eab085 # v0.5.7
+    with:
+      runner: ${{ github.event.pull_request.head.repo.fork && '"ubuntu-latest"' || '"xoa-1g-1cpu"' }}
