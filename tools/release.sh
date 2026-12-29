@@ -66,9 +66,14 @@ cat >release/notes.md <<NOTES
   Linux (Debian, Ubuntu, OpenWrt…). \`install.sh\` picks the one \`uname -m\` names.
 - \`SHA256SUMS\`: to check what you downloaded.
 
-Each binary and the image carry a build provenance attestation:
-\`gh attestation verify limen-$VERSION-linux-x86_64 --repo xoadev/limen\`, or
-\`gh attestation verify oci://$image:$VERSION --repo xoadev/limen\`, says they were built by this repository's
-release workflow, which calls xoa-base's.
+Each binary and the image carry a build provenance attestation, which says they were built by this repository's
+release workflow. Its signer is xoa-base's, which that one calls:
+
+\`\`\`sh
+gh attestation verify limen-$VERSION-linux-x86_64 --repo xoadev/limen \\
+  --signer-workflow xoadev/xoa-base/.github/workflows/release.yml
+gh attestation verify oci://$image:$VERSION --repo xoadev/limen \\
+  --signer-workflow xoadev/xoa-base/.github/workflows/release.yml
+\`\`\`
 NOTES
 ls -l release
